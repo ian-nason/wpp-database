@@ -1,0 +1,36 @@
+{
+  "edition": "UN World Population Prospects 2024 (released 2024-07-11; files posted 2024-12-13) plus the WPP 2024 Interim Update rev.1 (released 2026-01-19, Togo correction). Latest revision as of retrieval: the next full WPP revision is postponed to 2027-07-11 per the rev.1 release note.",
+  "source_page": "https://population.un.org/wpp/downloads",
+  "files": {
+    "WPP2024_Demographic_Indicators_Medium.csv.gz": {
+      "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_Demographic_Indicators_Medium.csv.gz",
+      "sha256": "286ac36bb1415e2e1ade03acfef0a29f0e4c087e2f78e38c48f50c5df89082bc",
+      "bytes": 16557272,
+      "last_modified": "Fri, 13 Dec 2024 19:11:17 GMT",
+      "etag": "\"0x8DD1BA9EBFD1565\"",
+      "retrieved": "2026-12-20"
+    },
+    "WPP2024_CSV_files_update.zip": {
+      "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/WPP2024_CSV_files_update.zip",
+      "sha256": "eb7846bf5d937ee15060198e1130e770b885e58c24035b314966681ed929ca9f",
+      "bytes": 943827,
+      "last_modified": "Thu, 22 Jan 2026 17:45:21 GMT",
+      "etag": "\"0x8DE59DE03E038BF\"",
+      "retrieved": "2026-12-20",
+      "member_used": "WPP2024_Demographic_Indicators_Medium_Update.csv",
+      "member_sha256": "54e32f583ebe63070ad99978f9cf46882bac00a18220b17a16f2f526f798f4b7",
+      "member_bytes": 68530
+    }
+  },
+  "togo_note": "The Interim Update corrects only Togo (1950-2023 estimates, 2024-2100 medium projection) after the 2022 census double-adjustment was identified; the UN did not revise aggregates. Release note: https://population.un.org/wpp/assets/Files/WPP2024_Release-Note-rev1.pdf",
+  "rights_evidence": {
+    "license": "CC BY 3.0 IGO",
+    "license_url": "http://creativecommons.org/licenses/by/3.0/igo/",
+    "terms_statement_location": "WPP downloads page (https://population.un.org/wpp/downloads; text served from https://population.un.org/wpp/assets/downloads.json): 'Copyright (c) 2024 by United Nations, made available under a Creative Commons license CC BY 3.0 IGO'",
+    "permits": "copying, redistribution and adaptation (derivative databases) with attribution, per CC BY 3.0 IGO",
+    "required_attribution": "United Nations, Department of Economic and Social Affairs, Population Division (2024). World Population Prospects 2024, Online Edition.",
+    "date_checked": "2026-12-20"
+  },
+  "implementation_note": "Fresh from-source implementation; the original datapond WPP artifact is unrecoverable and no byte reproduction is claimed. Reconciliation to the lost artifact's recorded figures is documented in README.md and evidence/lost-artifact-reconciliation.json.",
+  "download_protocol": "HEAD (size/mtime/etag) -> bounded streamed download (<1 GiB) with SHA-256 -> re-HEAD unchanged, 2026-12-20"
+}

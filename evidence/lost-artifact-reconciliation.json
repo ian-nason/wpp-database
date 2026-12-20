@@ -1,0 +1,30 @@
+{
+  "recorded_lost_artifact": {
+    "bytes": 21557248,
+    "rows": 83805,
+    "shape": "555 locations x 151 years (1950-2100)",
+    "fact_columns": 68,
+    "variant": "medium",
+    "format": "native duckdb"
+  },
+  "this_rebuild": {
+    "bytes": 29896704,
+    "indicators_rows": 84360,
+    "shape": "555 locations x 152 years (1950-2101)",
+    "indicator_columns": 54,
+    "file_columns_total": 67,
+    "identity_columns": 13,
+    "variant": "medium",
+    "format": "native duckdb"
+  },
+  "agreement": [
+    "555 locations: exact match",
+    "medium variant, 1950-2100 core span, native DuckDB product: match"
+  ],
+  "divergence": [
+    "rows 84360 vs 83805: the published WPP2024 compact CSV includes a Time=2101 row per location carrying only TPopulation1Jan; excluding it reproduces 555 x 151 = 83805 exactly. Kept as published.",
+    "fact columns 54 vs recorded 68: the published compact CSV has 67 columns = 13 identity + 54 indicators; a 68-fact-column layout cannot be derived from this file. The recorded figure most plausibly counted identity or derived columns. No published column is omitted.",
+    "bytes differ: fresh multi-table schema (locations, togo_interim_update, indicator_definitions added)."
+  ],
+  "source_revision_explanation": "Same revision family (WPP2024) as the latest available; no newer revision exists (next full revision postponed to 2027-07-11). Divergences stem from publication layout, not a revision change."
+}

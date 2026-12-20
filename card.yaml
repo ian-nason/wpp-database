@@ -1,0 +1,43 @@
+repo: Nason/wpp-database
+file: wpp.duckdb
+pretty_name: UN World Population Prospects 2024 — Demographic Indicators (medium variant)
+license: other
+license_name: cc-by-3.0-igo
+license_link: http://creativecommons.org/licenses/by/3.0/igo/
+tags: [demographics, population, united-nations, wpp, fertility, mortality, life-expectancy, migration, projections, public-data, duckdb]
+size_category: 10K<n<100K
+alias: wpp
+intro: |
+  The UN World Population Prospects 2024 Demographic Indicators compact CSV,
+  medium variant, as a single queryable DuckDB database: 555 locations (237
+  countries/areas plus World, SDG regions, income/development groups and other
+  aggregates, flagged via locations.is_aggregate) by 152 years (1950-2101),
+  with 54 indicator columns per location-year (population, fertility,
+  mortality, life expectancy, migration) and explicit units in
+  indicator_definitions. The UN's January 2026 interim correction of Togo's
+  population series ships as its own table (togo_interim_update); the main
+  indicators table is the edition exactly as published (the UN did not revise
+  aggregates). Estimates cover 1950-2023, the medium projection 2024-2100; the
+  2101 row carries only the 1 January 2101 population. Empty source cells are
+  NULL (never zero), and Namibia's ISO2 code "NA" is preserved as a string.
+quick_start_sql: |
+  SELECT time, tpopulation1july, tfr, lex
+  FROM wpp.indicators i JOIN wpp.locations l USING (loc_id)
+  WHERE l.location = 'World' AND time IN (1950, 2024, 2100);
+footer: |
+  Fresh from-source implementation (the prior private artifact is
+  unrecoverable; no byte reproduction is claimed), hard-reconciled to the
+  pinned source edition; see evidence/validation.json in the build repository.
+  Source: United Nations World Population Prospects 2024, Demographic
+  Indicators (medium variant) compact CSV, posted 2024-12-13, plus the WPP
+  2024 Interim Update (rev.1, 19 January 2026) for Togo; retrieved 2026-12-20
+  from https://population.un.org/wpp/downloads.
+  Main file SHA-256 286ac36bb1415e2e1ade03acfef0a29f0e4c087e2f78e38c48f50c5df89082bc;
+  update zip SHA-256 eb7846bf5d937ee15060198e1130e770b885e58c24035b314966681ed929ca9f.
+  Copyright (c) 2024 by United Nations, made available under a Creative
+  Commons license CC BY 3.0 IGO (http://creativecommons.org/licenses/by/3.0/igo/).
+  Required attribution / suggested citation: United Nations, Department of
+  Economic and Social Affairs, Population Division (2024). World Population
+  Prospects 2024, Online Edition. This redistribution is not endorsed by the
+  United Nations.
+  Build pipeline and documentation: https://github.com/ian-nason/wpp-database

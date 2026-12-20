@@ -1,0 +1,47 @@
+{
+  "baseline": {
+    "columns": 67,
+    "countries": 237,
+    "locations": 555,
+    "namibia_rows": 152,
+    "rows": 84360,
+    "togo_rows": 152,
+    "update_rows": 151,
+    "year_max": 2101,
+    "year_min": 1950,
+    "years": 152
+  },
+  "observed": {
+    "columns": 67,
+    "countries": 237,
+    "locations": 555,
+    "namibia_rows": 152,
+    "rows": 84360,
+    "togo_rows": 152,
+    "update_rows": 151,
+    "year_max": 2101,
+    "year_min": 1950,
+    "years": 152
+  },
+  "reconciled": true,
+  "sources": {
+    "main": {
+      "bytes": 16557272,
+      "sha256": "286ac36bb1415e2e1ade03acfef0a29f0e4c087e2f78e38c48f50c5df89082bc",
+      "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_Demographic_Indicators_Medium.csv.gz"
+    },
+    "update": {
+      "bytes": 943827,
+      "member": "WPP2024_Demographic_Indicators_Medium_Update.csv",
+      "member_sha256": "54e32f583ebe63070ad99978f9cf46882bac00a18220b17a16f2f526f798f4b7",
+      "sha256": "eb7846bf5d937ee15060198e1130e770b885e58c24035b314966681ed929ca9f",
+      "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/WPP2024_CSV_files_update.zip"
+    }
+  },
+  "table_rows": {
+    "indicator_definitions": 54,
+    "indicators": 84360,
+    "locations": 555,
+    "togo_interim_update": 151
+  }
+}

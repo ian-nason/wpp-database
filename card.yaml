@@ -3,7 +3,7 @@ file: wpp.duckdb
 pretty_name: UN World Population Prospects 2024 — Demographic Indicators (medium variant)
 license: other
 license_name: cc-by-3.0-igo
-license_link: http://creativecommons.org/licenses/by/3.0/igo/
+license_link: https://creativecommons.org/licenses/by/3.0/igo/
 tags: [demographics, population, united-nations, wpp, fertility, mortality, life-expectancy, migration, projections, public-data, duckdb]
 size_category: 10K<n<100K
 alias: wpp

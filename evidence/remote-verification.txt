@@ -1,0 +1,25 @@
+Remote verification at the pinned release revision 6547021067ca7fa4ec24ad25552dfc301ff0aad0
+(Nason/wpp-database), 2026-12-20.
+
+1) Exact-identity publication verification (datapond-build 0.1.5 publish_release):
+   Verified release 6547021067ca7fa4ec24ad25552dfc301ff0aad0 of Nason/wpp-database
+   (DICTIONARY.md [git-blob-sha1], README.md [git-blob-sha1],
+    release-manifest.json [git-blob-sha1], wpp.duckdb [lfs-sha256])
+   wpp.duckdb sha256 17d8ee7790ce0d100be2f16a1cb600c1fefd0f083d6f93bc32b2ea16aa31d496 (29,896,704 B)
+
+2) Anonymous ranged request (no Authorization header), both pinned URLs -> HTTP 206:
+   206 .../resolve/6547021067ca7fa4ec24ad25552dfc301ff0aad0/wpp.duckdb
+   206 .../resolve/6547021067ca7fa4ec24ad25552dfc301ff0aad0/DICTIONARY.md
+
+3) Direct DuckDB httpfs ATTACH at the pinned revision (duckdb 1.5.1):
+   _metadata: indicator_definitions 54, indicators 84360, locations 555, togo_interim_update 151
+   Namibia iso2_code = 'NA' (string, survives remotely)
+   World tpopulation1july: 1950 -> 2,493,093 k; 2024 -> 8,161,973 k; 2100 -> 10,180,161 k
+
+4) Released Python client datapond 0.1.8 (PyPI), local registry override:
+   datapond.connect("wpp") -> Connected, 4 tables; SELECT count(*) FROM wpp.indicators = 84,360
+   datapond.describe("wpp") prints all four data tables.
+
+5) Released R client datapond-r 0.1.1 (Rscript, conda env datapond-r), registry override:
+   dp_connect("wpp") -> count(*) FROM wpp.indicators = 84,360; Namibia iso2_code 'NA'
+   dp_describe("wpp") prints all four data tables.

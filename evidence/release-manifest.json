@@ -1,0 +1,98 @@
+{
+  "attach_file": "wpp.duckdb",
+  "build": {
+    "built_at": "2026-12-20T21:12:38Z",
+    "command": "/home/inason/datapond-maintenance/datapond-build/src/datapond_build/publish.py --db data/wpp.duckdb --card card.yaml --changelog CHANGELOG.md --dictionary DICTIONARY.md --dataset-id wpp --source-manifest evidence/source-manifest.json --data-date-range 1950-2101 --manifest-out evidence/release-manifest.json",
+    "environment": "python 3.12.3, duckdb 1.5.1, Linux x86_64",
+    "git_commit": "8e3bd5be7341424f5611fe99520414ddff4dc950"
+  },
+  "coverage": {
+    "data_date_range": "1950-2101"
+  },
+  "dataset_id": "wpp",
+  "dictionary_file": "DICTIONARY.md",
+  "files": [
+    {
+      "bytes": 29896704,
+      "name": "wpp.duckdb",
+      "role": "database",
+      "sha256": "17d8ee7790ce0d100be2f16a1cb600c1fefd0f083d6f93bc32b2ea16aa31d496"
+    },
+    {
+      "bytes": 6749,
+      "name": "DICTIONARY.md",
+      "role": "dictionary",
+      "sha256": "51982fa433a832b50e062ab8c3646459186fb72a6eca98259b260ed35ec61915"
+    }
+  ],
+  "hf_repo": "Nason/wpp-database",
+  "manifest_version": 1,
+  "rights": {
+    "license": "other",
+    "license_link": "https://creativecommons.org/licenses/by/3.0/igo/",
+    "license_name": "cc-by-3.0-igo"
+  },
+  "schema": {
+    "table_rows": {
+      "indicator_definitions": 54,
+      "indicators": 84360,
+      "locations": 555,
+      "togo_interim_update": 151
+    },
+    "tables": 4,
+    "total_rows": 85120
+  },
+  "sources": {
+    "download_protocol": "HEAD (size/mtime/etag) -> bounded streamed download (<1 GiB) with SHA-256 -> re-HEAD unchanged, 2026-12-20",
+    "edition": "UN World Population Prospects 2024 (released 2024-07-11; files posted 2024-12-13) plus the WPP 2024 Interim Update rev.1 (released 2026-01-19, Togo correction). Latest revision as of retrieval: the next full WPP revision is postponed to 2027-07-11 per the rev.1 release note.",
+    "files": {
+      "WPP2024_CSV_files_update.zip": {
+        "bytes": 943827,
+        "etag": "\"0x8DE59DE03E038BF\"",
+        "last_modified": "Thu, 22 Jan 2026 17:45:21 GMT",
+        "member_bytes": 68530,
+        "member_sha256": "54e32f583ebe63070ad99978f9cf46882bac00a18220b17a16f2f526f798f4b7",
+        "member_used": "WPP2024_Demographic_Indicators_Medium_Update.csv",
+        "retrieved": "2026-12-20",
+        "sha256": "eb7846bf5d937ee15060198e1130e770b885e58c24035b314966681ed929ca9f",
+        "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/WPP2024_CSV_files_update.zip"
+      },
+      "WPP2024_Demographic_Indicators_Medium.csv.gz": {
+        "bytes": 16557272,
+        "etag": "\"0x8DD1BA9EBFD1565\"",
+        "last_modified": "Fri, 13 Dec 2024 19:11:17 GMT",
+        "retrieved": "2026-12-20",
+        "sha256": "286ac36bb1415e2e1ade03acfef0a29f0e4c087e2f78e38c48f50c5df89082bc",
+        "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_Demographic_Indicators_Medium.csv.gz"
+      }
+    },
+    "implementation_note": "Fresh from-source implementation; the original datapond WPP artifact is unrecoverable and no byte reproduction is claimed. Reconciliation to the lost artifact's recorded figures is documented in README.md and evidence/lost-artifact-reconciliation.json.",
+    "rights_evidence": {
+      "date_checked": "2026-12-20",
+      "license": "CC BY 3.0 IGO",
+      "license_url": "http://creativecommons.org/licenses/by/3.0/igo/",
+      "permits": "copying, redistribution and adaptation (derivative databases) with attribution, per CC BY 3.0 IGO",
+      "required_attribution": "United Nations, Department of Economic and Social Affairs, Population Division (2024). World Population Prospects 2024, Online Edition.",
+      "terms_statement_location": "WPP downloads page (https://population.un.org/wpp/downloads; text served from https://population.un.org/wpp/assets/downloads.json): 'Copyright (c) 2024 by United Nations, made available under a Creative Commons license CC BY 3.0 IGO'"
+    },
+    "source_page": "https://population.un.org/wpp/downloads",
+    "togo_note": "The Interim Update corrects only Togo (1950-2023 estimates, 2024-2100 medium projection) after the 2022 census double-adjustment was identified; the UN did not revise aggregates. Release note: https://population.un.org/wpp/assets/Files/WPP2024_Release-Note-rev1.pdf"
+  },
+  "verified": {
+    "data_revision": "919f2060b97df78355e7df369ce45791f24c0911",
+    "methods": {
+      "DICTIONARY.md": "git-blob-sha1",
+      "README.md": "git-blob-sha1",
+      "release-manifest.json": "git-blob-sha1",
+      "wpp.duckdb": "lfs-sha256"
+    },
+    "revision": "6547021067ca7fa4ec24ad25552dfc301ff0aad0",
+    "urls": {
+      "DICTIONARY.md": "https://huggingface.co/datasets/Nason/wpp-database/resolve/6547021067ca7fa4ec24ad25552dfc301ff0aad0/DICTIONARY.md",
+      "README.md": "https://huggingface.co/datasets/Nason/wpp-database/resolve/6547021067ca7fa4ec24ad25552dfc301ff0aad0/README.md",
+      "release-manifest.json": "https://huggingface.co/datasets/Nason/wpp-database/resolve/6547021067ca7fa4ec24ad25552dfc301ff0aad0/release-manifest.json",
+      "wpp.duckdb": "https://huggingface.co/datasets/Nason/wpp-database/resolve/6547021067ca7fa4ec24ad25552dfc301ff0aad0/wpp.duckdb"
+    },
+    "verified_at": "2026-12-20T21:12:40Z"
+  }
+}

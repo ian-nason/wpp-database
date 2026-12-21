@@ -14,28 +14,9 @@ correction for Togo as its own table.
 | `togo_interim_update` | 151 | Corrected Togo medium series 1950–2100 (WPP 2024 Interim Update, rev.1, 19 Jan 2026) |
 | `indicator_definitions` | 54 | English description + explicit unit for every indicator column |
 
-## A fresh implementation
-
-The original datapond WPP artifact is unrecoverable; this repository is a
-**fresh, from-source implementation**. No byte reproduction of the lost
-artifact is claimed. The lost artifact covered 555 locations × 151 years
-(1950–2100, 83,805 rows); this rebuild carries 555 × 152 (84,360 rows) because
-the published WPP2024 compact CSV includes a `Time = 2101` row whose only
-populated indicator is the 1 January 2101 population. The build hard-fails
-unless the fresh parse reconciles to the pinned source edition
-(84,360 rows, 555 locations, 237 countries, years 1950–2101, 152 Namibia rows
-with the literal ISO2 code `NA`, 152 Togo rows, 151 interim-update rows); see
-`evidence/validation.json` for the receipt of the real run.
-
-### Reconciliation to the lost artifact's recorded figures
-
-| Recorded (lost artifact) | This rebuild | Verdict |
-|---|---|---|
-| 555 locations | 555 locations | **match** |
-| 151 years (1950–2100) | 152 years (1950–2101) | diverges: the published WPP2024 compact CSV includes a `Time = 2101` row (only `tpopulation1jan` populated); dropping it reproduces 555 × 151 = 83,805 exactly. Kept as published. |
-| 83,805 rows | 84,360 rows (= 555 × 152) | explained by the row above |
-| 68 fact columns | 54 indicator columns (67 file columns incl. 13 identity columns) | cannot reconcile: the published compact CSV layout has 54 facts; the recorded "68" most plausibly counted identity columns within a single wide table (13 + 54 = 67 ≈ 68) or included derived columns. No column of the published file is omitted here. |
-| 21,557,248 bytes, single-table native DuckDB | 29,896,704 bytes, 4 data tables | fresh schema (adds `locations`, `togo_interim_update`, `indicator_definitions`); sizes are not comparable |
+The published WPP2024 compact CSV includes a `Time = 2101` row whose only
+populated indicator is the 1 January 2101 population; it is kept as published,
+giving 555 × 152 = 84,360 indicator rows.
 
 ## Source edition (pinned)
 
@@ -125,7 +106,10 @@ python build_database.py --csv-gz data/WPP2024_Demographic_Indicators_Medium.csv
 ```
 
 The build verifies the pinned SHA-256 of both source files and refuses to
-ingest a silently re-posted edition.
+ingest a silently re-posted edition. It hard-fails unless the parse reconciles
+to the pinned source edition (84,360 rows, 555 locations, 237 countries, years
+1950–2101, 152 Namibia rows with the literal ISO2 code `NA`, 152 Togo rows,
+151 interim-update rows); see `evidence/validation.json` for the receipt.
 
 ## License and attribution
 

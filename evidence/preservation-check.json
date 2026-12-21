@@ -1,0 +1,22 @@
+{
+  "comparison": "published revision 6547021067ca7fa4ec24ad25552dfc301ff0aad0 wpp.duckdb vs this build",
+  "method": "DuckDB set-difference (EXCEPT, null-safe) both directions, all four data tables",
+  "set_difference_rows": {
+    "locations": 0,
+    "indicators": 0,
+    "togo_interim_update": 0,
+    "indicator_definitions": 0
+  },
+  "conclusion": "all four data tables are unchanged; this revision only adds the demographics_1950_2100 view and corrected documentation",
+  "view": {
+    "rows": "83805",
+    "togo_rows": "151",
+    "max_time": "2100",
+    "togo_2022_corrected": "8068.616",
+    "togo_2022_published": "9089.738",
+    "togo_2024_jan1_corrected": "8314.476",
+    "non_togo_equals_indicators": "0",
+    "namibia_rows_in_view": "151"
+  },
+  "checked": "2026-12-21"
+}

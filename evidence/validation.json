@@ -1,6 +1,7 @@
 {
   "baseline": {
     "columns": 67,
+    "compat_view_rows": 83805,
     "countries": 237,
     "locations": 555,
     "namibia_rows": 152,
@@ -13,6 +14,7 @@
   },
   "observed": {
     "columns": 67,
+    "compat_view_rows": 83805,
     "countries": 237,
     "locations": 555,
     "namibia_rows": 152,
@@ -39,6 +41,7 @@
     }
   },
   "table_rows": {
+    "demographics_1950_2100": 83805,
     "indicator_definitions": 54,
     "indicators": 84360,
     "locations": 555,

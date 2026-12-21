@@ -13,10 +13,33 @@ correction for Togo as its own table.
 | `indicators` | 84,360 | Location × year demographic indicators, exactly as published (estimates 1950–2023, medium projection 2024–2100, plus a 2101 row carrying only `tpopulation1jan`) |
 | `togo_interim_update` | 151 | Corrected Togo medium series 1950–2100 (WPP 2024 Interim Update, rev.1, 19 Jan 2026) |
 | `indicator_definitions` | 54 | English description + explicit unit for every indicator column |
+| `demographics_1950_2100` | 83,805 | **View** (adds no rows): the 1950–2100 universe (555 × 151, no 2101 boundary rows) with the 151 Togo rows taken from `togo_interim_update` |
 
 The published WPP2024 compact CSV includes a `Time = 2101` row whose only
 populated indicator is the 1 January 2101 population; it is kept as published,
 giving 555 × 152 = 84,360 indicator rows.
+
+## The `demographics_1950_2100` view
+
+The original datapond WPP artifact (before the 2026-12-20 rebuild) carried a
+single fact table `demographics` of **83,805 rows** — 555 locations × 151
+years (1950–2100), excluding the 555 January-2101 boundary rows — with the
+UN's 151 Togo interim-update corrections applied in place, and **68 total
+columns** (13 identity columns + the 54 indicator columns + 1 derived
+`source_row`). Note: 68 was its *total column count*, not an indicator count;
+there are 54 indicator definitions, exactly as here.
+
+The view `demographics_1950_2100` reproduces that row universe over this
+database's tables: `indicators` filtered to 1950–2100 with Togo's rows
+replaced by `togo_interim_update` (whole-record replacement — corrections are
+never counted twice). Its columns are this database's fact layout (`loc_id`,
+`time`, `variant` + 54 indicators), not the original's 68-column layout.
+Aggregate rows are **as published**: the UN did not revise aggregates after
+the Togo correction, so aggregates are not sums of corrected country rows —
+in the view exactly as in `indicators`.
+
+Use `indicators` for the raw published edition; use `demographics_1950_2100`
+for correction-applied, 2101-free analysis.
 
 ## Source edition (pinned)
 
@@ -84,12 +107,17 @@ ATTACH '<attach_url>' AS wpp (READ_ONLY);
 SELECT time, tpopulation1july, tfr
 FROM wpp.indicators i JOIN wpp.locations l USING (loc_id)
 WHERE l.location = 'World' AND time IN (1950, 2000, 2024, 2050, 2100);
--- Corrected Togo vs published
+-- Corrected Togo vs published (raw tables)
 SELECT i.time, i.tpopulation1july AS published_k, t.tpopulation1july AS corrected_k
 FROM wpp.indicators i
 JOIN wpp.locations l USING (loc_id)
 JOIN wpp.togo_interim_update t USING (loc_id, time)
 WHERE l.iso3_code = 'TGO' AND i.time IN (2000, 2022, 2050);
+-- Correction-applied, 1950-2100 only: the compatibility view
+-- (Togo rows come from togo_interim_update; everything else as published)
+SELECT d.time, d.tpopulation1july AS corrected_k
+FROM wpp.demographics_1950_2100 d JOIN wpp.locations l USING (loc_id)
+WHERE l.iso3_code = 'TGO' AND d.time IN (2000, 2022, 2050);
 ```
 
 With the datapond clients: `datapond.connect("wpp")` (Python) /
@@ -109,7 +137,9 @@ The build verifies the pinned SHA-256 of both source files and refuses to
 ingest a silently re-posted edition. It hard-fails unless the parse reconciles
 to the pinned source edition (84,360 rows, 555 locations, 237 countries, years
 1950–2101, 152 Namibia rows with the literal ISO2 code `NA`, 152 Togo rows,
-151 interim-update rows); see `evidence/validation.json` for the receipt.
+151 interim-update rows, 83,805 rows in the `demographics_1950_2100` view
+with exactly 151 Togo rows and the corrected — lower — Togo 2022 population);
+see `evidence/validation.json` for the receipt.
 
 ## License and attribution
 

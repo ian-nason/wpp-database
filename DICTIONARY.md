@@ -1,5 +1,18 @@
 # UN World Population Prospects 2024 (medium variant) Data Dictionary
 
+Four data tables (locations, indicators, togo_interim_update,
+indicator_definitions) and one view.
+
+`demographics_1950_2100` is a VIEW (it adds no rows): the 1950-2100
+location-year universe (83,805 rows = 555 x 151; the 555 one-indicator
+January-2101 boundary rows excluded) with the 151 Togo rows taken from
+`togo_interim_update` (correction applied) instead of `indicators`
+(as published). Aggregate rows are as published: the UN did not revise
+aggregates after the Togo correction, so they are not sums of corrected
+country rows. Use `indicators` for the raw published edition; use this
+view for correction-applied, 2101-free analysis. It is not counted in
+`_metadata` row totals.
+
 ## indicator_definitions
 
 English description and explicit unit for each of the 54 indicator columns of `indicators` and `togo_interim_update`
@@ -163,3 +176,66 @@ Rows: 151
 | Q1560Female | DOUBLE | 0.0% | 100.289 |  |
 | NetMigrations | DOUBLE | 0.0% | -0.029 |  |
 | CNMR | DOUBLE | 0.0% | -0.008 |  |
+
+## demographics_1950_2100
+
+
+| Column | Type | Nulls | Example | Join |
+|--------|------|-------|---------|------|
+| loc_id | INTEGER | 0.0% | 100 | locations.loc_id |
+| time | INTEGER | 0.0% | 1950 |  |
+| variant | VARCHAR | 0.0% | Medium |  |
+| TPopulation1Jan | DOUBLE | 0.0% | 0.491 |  |
+| TPopulation1July | DOUBLE | 0.0% | 0.496 |  |
+| TPopulationMale1July | DOUBLE | 0.0% | 0.236 |  |
+| TPopulationFemale1July | DOUBLE | 0.0% | 0.258 |  |
+| PopDensity | DOUBLE | 0.0% | 0.0487 |  |
+| PopSexRatio | DOUBLE | 0.0% | 100.0 |  |
+| MedianAgePop | DOUBLE | 0.0% | 12.6167 |  |
+| NatChange | DOUBLE | 0.0% | -0.001 |  |
+| NatChangeRT | DOUBLE | 0.0% | -0.001 |  |
+| PopChange | DOUBLE | 0.0% | -0.001 |  |
+| PopGrowthRate | DOUBLE | 0.0% | -0.001 |  |
+| DoublingTime | DOUBLE | 40.7% | -13.477 |  |
+| Births | DOUBLE | 0.0% | 0.002 |  |
+| Births1519 | DOUBLE | 0.0% | 0.0 |  |
+| CBR | DOUBLE | 0.0% | 10.0 |  |
+| TFR | DOUBLE | 0.0% | 0.6616 |  |
+| NRR | DOUBLE | 0.0% | 0.1631 |  |
+| MAC | DOUBLE | 0.0% | 23.693 |  |
+| SRB | DOUBLE | 0.0% | 100.0 |  |
+| Deaths | DOUBLE | 0.0% | 0.005 |  |
+| DeathsMale | DOUBLE | 0.0% | 0.002 |  |
+| DeathsFemale | DOUBLE | 0.0% | 0.002 |  |
+| CDR | DOUBLE | 0.0% | 0.841 |  |
+| LEx | DOUBLE | 0.0% | 10.9891 |  |
+| LExMale | DOUBLE | 0.0% | 10.1284 |  |
+| LExFemale | DOUBLE | 0.0% | 11.274 |  |
+| LE15 | DOUBLE | 0.0% | 10.5504 |  |
+| LE15Male | DOUBLE | 0.0% | 10.5303 |  |
+| LE15Female | DOUBLE | 0.0% | 12.9325 |  |
+| LE65 | DOUBLE | 0.0% | 10.0024 |  |
+| LE65Male | DOUBLE | 0.0% | 10.0008 |  |
+| LE65Female | DOUBLE | 0.0% | 10.0035 |  |
+| LE80 | DOUBLE | 0.0% | 10.0 |  |
+| LE80Male | DOUBLE | 0.0% | 1.7505 |  |
+| LE80Female | DOUBLE | 0.0% | 10.0001 |  |
+| InfantDeaths | DOUBLE | 0.0% | 0.0 |  |
+| IMR | DOUBLE | 0.0% | 0.0975 |  |
+| LBsurvivingAge1 | DOUBLE | 0.0% | 0.002 |  |
+| Under5Deaths | DOUBLE | 0.0% | 0.0 |  |
+| Q5 | DOUBLE | 0.0% | 0.1353 |  |
+| Q0040 | DOUBLE | 0.0% | 1.5649 |  |
+| Q0040Male | DOUBLE | 0.0% | 10.0023 |  |
+| Q0040Female | DOUBLE | 0.0% | 0.7396 |  |
+| Q0060 | DOUBLE | 0.0% | 10.0706 |  |
+| Q0060Male | DOUBLE | 0.0% | 10.2598 |  |
+| Q0060Female | DOUBLE | 0.0% | 10.003 |  |
+| Q1550 | DOUBLE | 0.0% | 10.0024 |  |
+| Q1550Male | DOUBLE | 0.0% | 10.0022 |  |
+| Q1550Female | DOUBLE | 0.0% | 1.3908 |  |
+| Q1560 | DOUBLE | 0.0% | 10.0095 |  |
+| Q1560Male | DOUBLE | 0.0% | 10.063 |  |
+| Q1560Female | DOUBLE | 0.0% | 10.0066 |  |
+| NetMigrations | DOUBLE | 0.0% | -0.001 |  |
+| CNMR | DOUBLE | 0.0% | -0.001 |  |

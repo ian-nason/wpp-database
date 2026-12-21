@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-12-21 — compatibility view + corrected reconciliation (wpp-2)
+
+- The original artifact's catalog was recovered: its single fact table
+  `demographics` had **83,805 rows** (555 × 151, years 1950–2100, the 555
+  January-2101 boundary rows excluded) with the 151 Togo interim-update
+  corrections applied in place, and **68 TOTAL columns** = 13 identity
+  columns + 54 indicator columns + 1 derived `source_row`. The 2026-12-20
+  changelog entry's "68 fact columns, which the published layout cannot
+  reproduce" is thereby corrected: 68 was the total column count, not an
+  indicator count; there were always 54 indicator definitions, as here.
+- Added the view `demographics_1950_2100` (83,805 rows, adds no data):
+  `indicators` restricted to 1950–2100 with Togo's rows replaced by
+  `togo_interim_update` (whole-record replacement; corrections never counted
+  twice; aggregates as published — the UN did not revise them).
+- All four data tables are unchanged from the previous revision (verified by
+  set-difference: 0 differing rows).
+- No data rewrite; this revision adds the view and corrects documentation.
+
 ## 2026-12-20 — fresh rebuild (wpp-rebuild-1)
 
 - Fresh from-source implementation; the prior private artifact is

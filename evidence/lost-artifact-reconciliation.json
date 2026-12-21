@@ -1,30 +1,46 @@
 {
-  "recorded_lost_artifact": {
+  "original_artifact_catalog_recovered": {
+    "source": "recovered Page handoffs 'wpp-compatibility' (page_32dd75c47d24819189f343187cf947aa) and 'wpp-replay' (page_b791794f6f508191b60768d45942baaa), exported 2026-12-20",
+    "file": "wpp-demographics-medium-1950-2100-materialized-20261205.duckdb",
     "bytes": 21557248,
+    "sha256": "5ff29320a9e6cef596d6f9ff1ee082a05774323e9eca80b2080dd0774bd8672a",
+    "fact_table": "demographics",
     "rows": 83805,
-    "shape": "555 locations x 151 years (1950-2100)",
-    "fact_columns": 68,
-    "variant": "medium",
+    "shape": "555 locations x 151 years (1950-2100); all 555 January-2101 boundary rows excluded",
+    "total_columns": 68,
+    "column_breakdown": "13 identity columns + 54 indicator columns + 1 derived source_row = 68 TOTAL columns (not 68 indicators)",
+    "indicator_definitions": 54,
+    "togo": "the 151 UN interim-update (rev.1, 19 Jan 2026) Togo corrections were applied in place on (LocID, VarID, Time) keys; published aggregates unchanged",
+    "lookups": "locations 555 x 10, indicators 54 x 5; three data tables, 84,414 data rows including lookups",
+    "variant": "medium (VarID='2'), estimates through 2023, projections from 2024",
     "format": "native duckdb"
   },
-  "this_rebuild": {
-    "bytes": 29896704,
+  "this_release": {
     "indicators_rows": 84360,
-    "shape": "555 locations x 152 years (1950-2101)",
+    "shape": "555 locations x 152 years (1950-2101), Togo as published; corrections separate (togo_interim_update, 151 rows)",
     "indicator_columns": 54,
     "file_columns_total": 67,
     "identity_columns": 13,
+    "compat_view": {
+      "name": "demographics_1950_2100",
+      "rows": 83805,
+      "semantics": "indicators restricted to 1950-2100 with the 151 Togo rows replaced by togo_interim_update (whole-record replacement; never counted twice); aggregates as published; columns are this database's fact layout (loc_id, time, variant + 54 indicators), not the original 68-column layout"
+    },
     "variant": "medium",
     "format": "native duckdb"
   },
   "agreement": [
     "555 locations: exact match",
-    "medium variant, 1950-2100 core span, native DuckDB product: match"
+    "54 indicator definitions: exact match",
+    "83,805-row 1950-2100 correction-applied universe: reproduced exactly by the demographics_1950_2100 view",
+    "medium variant, native DuckDB product: match",
+    "Togo correction semantics: identical source member (WPP2024_Demographic_Indicators_Medium_Update.csv, sha256 54e32f583ebe63070ad99978f9cf46882bac00a18220b17a16f2f526f798f4b7)"
   ],
-  "divergence": [
-    "rows 84360 vs 83805: the published WPP2024 compact CSV includes a Time=2101 row per location carrying only TPopulation1Jan; excluding it reproduces 555 x 151 = 83805 exactly. Kept as published.",
-    "fact columns 54 vs recorded 68: the published compact CSV has 67 columns = 13 identity + 54 indicators; a 68-fact-column layout cannot be derived from this file. The recorded figure most plausibly counted identity or derived columns. No published column is omitted.",
-    "bytes differ: fresh multi-table schema (locations, togo_interim_update, indicator_definitions added)."
+  "divergence_explained": [
+    "main table 84,360 vs 83,805: this release keeps the published file's Time=2101 boundary rows (one per location, tpopulation1jan only); the original excluded them. The view removes them.",
+    "main table Togo: this release keeps Togo as published with corrections in their own table; the original applied them in place. The view applies them.",
+    "columns 67 (+view 57) vs 68: the original added a derived source_row and carried the 13 source identity columns inside the fact table; here identity fields are normalized into locations and no source_row is derived.",
+    "bytes differ: different schema (multi-table + view); no byte reproduction was ever claimed."
   ],
-  "source_revision_explanation": "Same revision family (WPP2024) as the latest available; no newer revision exists (next full revision postponed to 2027-07-11). Divergences stem from publication layout, not a revision change."
+  "correction_of_prior_claim": "The 2026-12-20 reconciliation read the recorded '68' as an unreproducible '68 fact columns'. The recovered catalog shows 68 was the fact table's TOTAL column count (13 id + 54 indicators + derived source_row); the indicator count was always 54. No data change was required by this correction."
 }

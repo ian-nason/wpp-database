@@ -18,16 +18,19 @@ intro: |
   population series ships as its own table (togo_interim_update); the main
   indicators table is the edition exactly as published (the UN did not revise
   aggregates). Estimates cover 1950-2023, the medium projection 2024-2100; the
-  2101 row carries only the 1 January 2101 population. Empty source cells are
-  NULL (never zero), and Namibia's ISO2 code "NA" is preserved as a string.
+  2101 row carries only the 1 January 2101 population. The view
+  demographics_1950_2100 (83,805 rows = 555 x 151, adds no data) gives the
+  correction-applied 1950-2100 universe: Togo's 151 rows from
+  togo_interim_update, everything else as published, no 2101 boundary rows.
+  Empty source cells are NULL (never zero), and Namibia's ISO2 code "NA" is
+  preserved as a string.
 quick_start_sql: |
   SELECT time, tpopulation1july, tfr, lex
   FROM wpp.indicators i JOIN wpp.locations l USING (loc_id)
   WHERE l.location = 'World' AND time IN (1950, 2024, 2100);
 footer: |
-  Fresh from-source implementation (the prior private artifact is
-  unrecoverable; no byte reproduction is claimed), hard-reconciled to the
-  pinned source edition; see evidence/validation.json in the build repository.
+  Built from the pinned source edition and hard-reconciled to it; see
+  evidence/validation.json in the build repository.
   Source: United Nations World Population Prospects 2024, Demographic
   Indicators (medium variant) compact CSV, posted 2024-12-13, plus the WPP
   2024 Interim Update (rev.1, 19 January 2026) for Togo; retrieved 2026-12-20

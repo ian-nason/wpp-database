@@ -18,11 +18,18 @@ Source edition (pinned)
   (``togo_interim_update``); the main ``indicators`` table is the main file
   exactly as published.
 
-This is a FRESH implementation: the original datapond WPP artifact is
-unrecoverable and no byte reproduction is claimed. The lost artifact covered
-555 locations x 151 years (1950-2100); this rebuild of the same source family
-carries 555 locations x 152 years because the published WPP2024 compact CSV
-includes the Time=2101 one-column row.
+This is a FRESH implementation of the same source family as the original
+datapond WPP artifact (whose bytes are not reproduced). The original's
+recovered catalog records a single 83,805-row, 68-column fact table
+``demographics``: 555 locations x 151 years (1950-2100, the 555 January-2101
+boundary rows excluded), with the UN's 151 Togo interim-update corrections
+applied in place, and 68 TOTAL columns (13 identity columns + 54 indicator
+columns + 1 derived ``source_row``) -- NOT 68 indicators; there are 54
+indicator definitions, same as here. This rebuild keeps the published file's
+full row universe (555 x 152 = 84,360, including the 2101 boundary rows, Togo
+uncorrected, corrections in ``togo_interim_update``) and exposes the
+original's correction-applied 1950-2100 row universe as the view
+``demographics_1950_2100`` (83,805 rows).
 
 Parsing rules (deliberate):
 * The CSV is parsed with Python's ``csv`` module, never with default-NA
@@ -148,7 +155,10 @@ BASELINE = {
     "togo_rows": 152,
     "update_rows": 151,    # Togo interim update, 1950..2100
     "columns": 67,
+    "compat_view_rows": 83805,  # 555 x 151 (1950-2100): the original artifact's row universe
 }
+
+COMPAT_VIEW = "demographics_1950_2100"
 
 
 class BuildError(RuntimeError):
@@ -219,6 +229,9 @@ def validate(rows: list[dict], update_rows: list[dict]) -> dict:
         "togo_rows": sum(1 for r in rows if r["ISO3_code"] == "TGO"),
         "update_rows": len(update_rows),
         "columns": BASELINE["columns"],
+        # The compatibility view's universe: every 1950-2100 row, once
+        # (Togo rows are replaced, not added, so the count is unchanged).
+        "compat_view_rows": sum(1 for r in rows if int(r["Time"]) <= 2100),
     }
     mism = {k: (BASELINE[k], obs[k]) for k in BASELINE if obs[k] != BASELINE[k]}
     if mism:
@@ -313,6 +326,32 @@ def build_db(rows: list[dict], update_rows: list[dict], out: Path) -> dict:
     if na != 1:
         raise BuildError("Namibia's ISO2 'NA' did not survive the load")
 
+    # Compatibility view: the original artifact's row universe -- 1950-2100
+    # (the 555 January-2101 boundary rows excluded), with the 151 Togo rows
+    # taken from the interim update (whole-record replacement, exactly as the
+    # original applied them). Aggregates stay as published: the UN did not
+    # revise them, so they are NOT sums of corrected country rows. The view
+    # adds no rows and is not counted in _metadata.
+    togo_locid = con.execute(
+        "SELECT loc_id FROM locations WHERE iso3_code='TGO'").fetchone()[0]
+    con.execute(f"""
+        CREATE VIEW {COMPAT_VIEW} AS
+        SELECT * FROM indicators
+        WHERE time BETWEEN 1950 AND 2100 AND loc_id <> {togo_locid}
+        UNION ALL
+        SELECT * FROM togo_interim_update""")
+    compat_rows, compat_togo = con.execute(
+        f"SELECT count(*), count(*) FILTER (loc_id = {togo_locid}) FROM {COMPAT_VIEW}").fetchone()
+    if compat_rows != BASELINE["compat_view_rows"] or compat_togo != 151:
+        raise BuildError(f"compatibility view reconciliation failed: {compat_rows} rows, {compat_togo} Togo rows")
+    corrected_2022 = con.execute(
+        f"SELECT tpopulation1july FROM {COMPAT_VIEW} WHERE loc_id = {togo_locid} AND time = 2022").fetchone()[0]
+    published_2022 = con.execute(
+        f"SELECT tpopulation1july FROM indicators WHERE loc_id = {togo_locid} AND time = 2022").fetchone()[0]
+    if not (corrected_2022 < 8500 < published_2022):
+        raise BuildError(
+            f"Togo 2022 correction semantics broken: view {corrected_2022}, published {published_2022}")
+
     descriptions = {
         "locations": ("The 555 WPP 2024 locations: 237 countries/areas plus World, SDG regions, "
                       "development/income groups, geographic (sub)regions and ad-hoc groups; "
@@ -327,16 +366,34 @@ def build_db(rows: list[dict], update_rows: list[dict], out: Path) -> dict:
                                   "columns of `indicators` and `togo_interim_update`"),
     }
     join_hints = {"loc_id": "locations.loc_id"}
+    # _metadata covers the four data tables only (the view adds no rows and
+    # must not inflate row totals); the view is documented in _columns and in
+    # the dictionary.
     tables = user_tables(con)
     ensure_metadata(con, descriptions=descriptions, tables=tables,
                     source_url=SOURCE_PAGE,
                     license="CC BY 3.0 IGO (United Nations)",
                     replace=True)
-    build_columns_table(con, join_hints=join_hints, tables=tables, quiet=True)
+    tables_and_view = tables + [COMPAT_VIEW]
+    build_columns_table(con, join_hints=join_hints, tables=tables_and_view, quiet=True)
     export_dictionary(con, Path(__file__).resolve().parent / "DICTIONARY.md",
                       title="UN World Population Prospects 2024 (medium variant) Data Dictionary",
-                      tables=tables, style="registry")
-    counts = {t: con.execute(f'SELECT count(*) FROM "{t}"').fetchone()[0] for t in tables}
+                      intro=[
+                          "Four data tables (locations, indicators, togo_interim_update,",
+                          "indicator_definitions) and one view.",
+                          "",
+                          f"`{COMPAT_VIEW}` is a VIEW (it adds no rows): the 1950-2100",
+                          "location-year universe (83,805 rows = 555 x 151; the 555 one-indicator",
+                          "January-2101 boundary rows excluded) with the 151 Togo rows taken from",
+                          "`togo_interim_update` (correction applied) instead of `indicators`",
+                          "(as published). Aggregate rows are as published: the UN did not revise",
+                          "aggregates after the Togo correction, so they are not sums of corrected",
+                          "country rows. Use `indicators` for the raw published edition; use this",
+                          "view for correction-applied, 2101-free analysis. It is not counted in",
+                          "`_metadata` row totals.",
+                      ],
+                      tables=tables_and_view, style="registry")
+    counts = {t: con.execute(f'SELECT count(*) FROM "{t}"').fetchone()[0] for t in tables_and_view}
     con.execute("CHECKPOINT")
     con.close()
     return counts

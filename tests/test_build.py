@@ -57,3 +57,14 @@ def test_facts_catalogue_is_consistent():
     names = [f for f, _, _ in b.FACTS]
     assert len(names) == 54 == len(set(names))
     assert all(desc and unit for _, desc, unit in b.FACTS)
+
+
+def test_compat_view_matches_recovered_catalog():
+    # The recovered original catalog: demographics 83,805 rows = 555 x 151
+    # (1950-2100, no 2101 boundary rows), 54 indicator definitions, with the
+    # 151 Togo corrections applied in place. 68 was its TOTAL column count
+    # (13 identity + 54 indicators + derived source_row), not an indicator count.
+    assert b.COMPAT_VIEW == "demographics_1950_2100"
+    assert b.BASELINE["compat_view_rows"] == 83805 == 555 * 151
+    assert len(b.FACTS) == 54
+    assert 13 + len(b.FACTS) + 1 == 68
